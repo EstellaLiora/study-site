@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SH</div>
+        <div class="brand-copy">
+          <h1>Study Hub</h1>
+          <p>Plan · Learn · Share</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-section="dashboard" aria-pressed="true">Dashboard</button>
+        <button class="nav-item" data-section="notes">Notes</button>
+        <button class="nav-item" data-section="planner">Study Planner</button>
+        <button class="nav-item" data-section="flashcards">Flashcards</button>
+        <button class="nav-item" data-section="shared">Shared Room</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <label class="toggle">
+          <input type="checkbox" id="themeToggle">
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+          <span class="toggle-label">Dark mode</span>
+        </label>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="sectionTitle">Dashboard</h2>
+          <p id="sectionSubtitle">Get a quick overview of your study space.</p>
+        </div>
+        <div class="topbar-meta">
+          <div class="datetime" id="currentDate"></div>
+          <div class="datetime" id="currentTime"></div>
+        </div>
+      </header>
+
+      <section id="dashboard" class="section active">
+        <div class="grid">
+          <article class="card highlight">
+            <div class="card-header">
+              <h3>Study Streak</h3>
+              <span class="badge" id="streakBadge">0 days</span>
+            </div>
+            <p>Keep your momentum by studying every day.</p>
+            <button class="primary" id="logStudySession">Log today's session</button>
+          </article>
+
+          <article class="card metric">
+            <h3>Notes</h3>
+            <p class="metric-value" id="notesCount">0</p>
+            <p class="metric-hint">Total notes stored</p>
+          </article>
+
+          <article class="card metric">
+            <h3>Upcoming Tasks</h3>
+            <p class="metric-value" id="tasksDue">0</p>
+            <p class="metric-hint">Due in the next 3 days</p>
+          </article>
+
+          <article class="card metric">
+            <h3>Focus Timer</h3>
+            <p class="metric-value" id="timerStatus">Idle</p>
+            <p class="metric-hint">Pomodoro progress</p>
+          </article>
+        </div>
+
+        <div class="grid wide">
+          <article class="card half">
+            <div class="card-header">
+              <h3>Quick Notes</h3>
+            </div>
+            <textarea id="quickNote" placeholder="Capture ideas, reminders, or key concepts..."></textarea>
+            <div class="actions">
+              <button class="secondary" id="clearQuickNote">Clear</button>
+              <button class="primary" id="saveQuickNote">Save to Notes</button>
+            </div>
+          </article>
+
+          <article class="card half">
+            <div class="card-header">
+              <h3>Weekly Plan</h3>
+            </div>
+            <ul class="weekly-plan" id="weeklyPlan"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="notes" class="section">
+        <div class="notes-layout">
+          <aside class="notes-sidebar">
+            <div class="search">
+              <input type="search" id="noteSearch" placeholder="Search notes..." aria-label="Search notes">
+            </div>
+            <div class="filters">
+              <select id="tagFilter" aria-label="Filter by tag">
+                <option value="all">All tags</option>
+              </select>
+            </div>
+            <button class="primary full" id="createNote">New note</button>
+            <ul class="notes-list" id="notesList"></ul>
+          </aside>
+
+          <article class="note-editor">
+            <div class="note-empty" id="noteEmptyState">
+              <h3>Select or create a note</h3>
+              <p>Your note content will appear here.</p>
+            </div>
+
+            <form id="noteForm" class="hidden">
+              <div class="field">
+                <label for="noteTitle">Title</label>
+                <input type="text" id="noteTitle" required>
+              </div>
+              <div class="field">
+                <label for="noteTags">Tags (comma separated)</label>
+                <input type="text" id="noteTags" placeholder="math, physics, exam prep">
+              </div>
+              <div class="field">
+                <label for="noteContent">Content</label>
+                <textarea id="noteContent" rows="12" required></textarea>
+              </div>
+              <div class="note-toolbar">
+                <div class="toolbar-left">
+                  <button type="button" class="secondary" id="duplicateNote">Duplicate</button>
+                  <button type="button" class="danger" id="deleteNote">Delete</button>
+                </div>
+                <div class="toolbar-right">
+                  <button type="button" class="secondary" id="shareNote">Share</button>
+                  <button type="submit" class="primary">Save changes</button>
+                </div>
+              </div>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section id="planner" class="section">
+        <div class="grid wide">
+          <article class="card half">
+            <div class="card-header">
+              <h3>Study Tasks</h3>
+            </div>
+            <form id="taskForm" class="inline-form">
+              <input type="text" id="taskTitle" placeholder="Task title" required>
+              <input type="date" id="taskDue">
+              <select id="taskCategory">
+                <option value="">Category</option>
+                <option value="Reading">Reading</option>
+                <option value="Homework">Homework</option>
+                <option value="Revision">Revision</option>
+                <option value="Exam">Exam</option>
+              </select>
+              <button type="submit" class="primary">Add</button>
+            </form>
+            <ul class="task-list" id="taskList"></ul>
+          </article>
+
+          <article class="card half">
+            <div class="card-header">
+              <h3>Focus Timer</h3>
+              <span class="badge badge-ghost">Pomodoro</span>
+            </div>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div class="timer-controls">
+              <button id="startTimer" class="primary">Start</button>
+              <button id="pauseTimer" class="secondary">Pause</button>
+              <button id="resetTimer" class="secondary">Reset</button>
+            </div>
+            <div class="timer-modes">
+              <button data-duration="1500" class="mode-button active">Focus</button>
+              <button data-duration="300" class="mode-button">Short Break</button>
+              <button data-duration="900" class="mode-button">Long Break</button>
+            </div>
+            <ul class="timer-history" id="timerHistory"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="flashcards" class="section">
+        <div class="grid wide">
+          <article class="card half">
+            <div class="card-header">
+              <h3>Create Flashcard Set</h3>
+            </div>
+            <form id="flashcardForm" class="stacked">
+              <div class="field">
+                <label for="flashcardSetTitle">Set name</label>
+                <input type="text" id="flashcardSetTitle" required>
+              </div>
+              <div class="field">
+                <label for="flashcardFront">Question / Prompt</label>
+                <textarea id="flashcardFront" rows="3" required></textarea>
+              </div>
+              <div class="field">
+                <label for="flashcardBack">Answer</label>
+                <textarea id="flashcardBack" rows="3" required></textarea>
+              </div>
+              <div class="actions">
+                <button type="button" class="secondary" id="addCard">Add card</button>
+                <button type="submit" class="primary">Save set</button>
+              </div>
+              <ul class="flashcard-drafts" id="flashcardDrafts"></ul>
+            </form>
+          </article>
+
+          <article class="card half">
+            <div class="card-header">
+              <h3>Study Flashcards</h3>
+              <select id="flashcardSetSelect"></select>
+            </div>
+            <div class="flashcard" id="flashcardStudy">
+              <div class="flashcard-inner" id="flashcardInner">
+                <div class="flashcard-face front" id="flashcardQuestion">Create or select a set</div>
+                <div class="flashcard-face back" id="flashcardAnswer">The answer will appear here.</div>
+              </div>
+            </div>
+            <div class="flashcard-controls">
+              <button id="prevCard" class="secondary">Previous</button>
+              <button id="flipCard" class="primary">Flip</button>
+              <button id="nextCard" class="secondary">Next</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="shared" class="section">
+        <article class="card full">
+          <div class="card-header">
+            <h3>Shared Note Room</h3>
+            <span class="badge badge-ghost">Beta</span>
+          </div>
+          <p>Collaborate in real-time. One person hosts and shares the room ID with others.</p>
+          <form id="sharedRoomForm" class="inline-form">
+            <input type="text" id="roomId" placeholder="Room ID" maxlength="24">
+            <button type="button" class="secondary" id="generateRoomId">Generate</button>
+            <button type="submit" class="primary">Connect</button>
+          </form>
+
+          <div class="shared-status" id="sharedStatus">Not connected.</div>
+
+          <div class="shared-grid">
+            <div class="shared-panel">
+              <h4>Shared Notes</h4>
+              <textarea id="sharedNoteArea" placeholder="Everyone in the room can see this note..." disabled></textarea>
+              <div class="actions">
+                <button class="primary" id="pushActiveNote">Send current note</button>
+                <button class="secondary" id="pullSharedNote">Import to notes</button>
+              </div>
+            </div>
+
+            <div class="shared-panel">
+              <h4>Activity</h4>
+              <ul class="activity-feed" id="activityFeed"></ul>
+            </div>
+          </div>
+          <p class="hint">Powered by PeerJS. Connection requires internet access.</p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+  <script src="script.js" type="module"></script>
+</body>
+</html>
